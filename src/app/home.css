@@ -228,6 +228,10 @@ footer {
   font-size: 12px;
 }
 
+.social-link {
+  color: inherit;
+}
+
 @media (max-width: 700px) {
   .site-header {
     min-height: 80px;
