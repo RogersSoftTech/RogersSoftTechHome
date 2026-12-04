@@ -27,5 +27,6 @@
         "titleBar.activeForeground": "#15202b",
         "titleBar.inactiveBackground": "#7fc9e899",
         "titleBar.inactiveForeground": "#15202b99"
-    }
+    },
+    "microsoft-authentication.implementation": "msal-no-broker"
 }
