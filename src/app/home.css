@@ -183,8 +183,25 @@ h2 {
   font-size: 24px;
 }
 
+.card-main {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
 .card-content {
+  min-width: 0;
+  flex: 1;
   margin: 32px 0 25px;
+}
+
+.project-image {
+  width: 112px;
+  height: 112px;
+  flex: 0 0 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 8px 22px rgb(3 54 103 / 18%);
 }
 
 h3 {
@@ -254,6 +271,12 @@ footer {
 
   .project-grid {
     grid-template-columns: 1fr;
+  }
+
+  .project-image {
+    width: 96px;
+    height: 96px;
+    flex-basis: 96px;
   }
 }
 

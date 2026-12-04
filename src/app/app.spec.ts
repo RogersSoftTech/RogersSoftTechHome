@@ -34,6 +34,20 @@ describe('home page', () => {
     ]);
   });
 
+  it('shows each project emblem on its matching project card', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/', Home);
+    const cards = Array.from(harness.routeNativeElement!.querySelectorAll<HTMLElement>('.project-card'));
+
+    expect(cards.map((card) => {
+      const image = card.querySelector<HTMLImageElement>('.project-image');
+      return [image?.getAttribute('src'), image?.alt];
+    })).toEqual([
+      ['/mass-lottery-emblem.png', 'Mass Lottery logo with lottery balls'],
+      ['/engineering-atlas-emblem.png', 'Engineering Atlas technology emblem'],
+    ]);
+  });
+
   it('redirects /home to the root URL', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/home', Home);

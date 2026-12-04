@@ -30,7 +30,8 @@ in the browser bundle and is therefore visible to site visitors.
 Add an entry to the `projects` array in `src/app/home.ts`, including its name,
 description, languages, public URL, and display label. Projects can be independent static
 sites or applications hosted on any origin; the homepage links to them rather
-than deploying or embedding them.
+than deploying or embedding them. An optional `image` can be provided to show an
+emblem on the card; place its asset in `public/` and use its root-relative path.
 
 ## Deploy to Azure Static Web Apps
 

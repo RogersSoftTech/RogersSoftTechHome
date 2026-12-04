@@ -8,6 +8,10 @@ interface Project {
   languages: string;
   url: string;
   label: string;
+  image?: {
+    src: string;
+    alt: string;
+  };
 }
 
 @Component({
@@ -24,6 +28,10 @@ export class Home {
       languages: 'Built with Python and Flask',
       url: 'https://mass-lottery.rogers-soft-tech.com/',
       label: 'mass-lottery.rogers-soft-tech.com',
+      image: {
+        src: '/mass-lottery-emblem.png',
+        alt: 'Mass Lottery logo with lottery balls',
+      },
     },
     {
       name: 'Engineering Atlas',
@@ -31,6 +39,10 @@ export class Home {
       languages: 'Built with TypeScript and C#',
       url: 'https://engineering-atlas.rogers-soft-tech.com/',
       label: 'engineering-atlas.rogers-soft-tech.com',
+      image: {
+        src: '/engineering-atlas-emblem.png',
+        alt: 'Engineering Atlas technology emblem',
+      },
     },
   ];
 }
