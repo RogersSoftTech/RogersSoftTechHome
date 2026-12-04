@@ -9,9 +9,9 @@ describe('home page', () => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
   });
 
-  it('renders the project links at /home', async () => {
+  it('renders the project links at the root URL', async () => {
     const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/home', Home);
+    await harness.navigateByUrl('/', Home);
     const links = Array.from(harness.routeNativeElement!.querySelectorAll<HTMLAnchorElement>('.project-card'));
 
     expect(links.map((link) => [link.querySelector('h3')?.textContent, link.href])).toEqual([
@@ -22,7 +22,7 @@ describe('home page', () => {
 
   it('displays the programming languages for each project', async () => {
     const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/home', Home);
+    await harness.navigateByUrl('/', Home);
     const cards = Array.from(harness.routeNativeElement!.querySelectorAll<HTMLElement>('.project-card'));
 
     expect(cards.map((card) => [
@@ -34,16 +34,16 @@ describe('home page', () => {
     ]);
   });
 
-  it('redirects the root URL to /home', async () => {
+  it('redirects /home to the root URL', async () => {
     const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/', Home);
+    await harness.navigateByUrl('/home', Home);
 
-    expect(TestBed.inject(Router).url).toBe('/home');
+    expect(TestBed.inject(Router).url).toBe('/');
   });
 
   it('displays the supplied logo', async () => {
     const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/home', Home);
+    await harness.navigateByUrl('/', Home);
     const logo = harness.routeNativeElement!.querySelector<HTMLImageElement>('.hero-art');
 
     expect(logo?.getAttribute('src')).toBe('/rogers-soft-tech-logo.png');
