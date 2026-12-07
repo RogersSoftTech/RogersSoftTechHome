@@ -1,7 +1,8 @@
 # Rogers Soft Tech Home
 
-An Angular landing page for projects hosted at Rogers Soft Tech. The home page is
-at `/home`; the root URL redirects there in the browser.
+An Angular landing page for Rogers Soft Tech's software engineering education
+and applications. The home page is at `/home`; the root URL redirects there in
+the browser.
 
 ## Run locally
 
@@ -25,13 +26,14 @@ PrimeNG during the Angular build. Without a valid key, PrimeNG may display a
 license notice. Do not commit license keys to the repository. The key is included
 in the browser bundle and is therefore visible to site visitors.
 
-## Add a project
+## Add a product
 
-Add an entry to the `projects` array in `src/app/home.ts`, including its name,
-description, languages, public URL, and display label. Projects can be independent static
-sites or applications hosted on any origin; the homepage links to them rather
-than deploying or embedding them. An optional `image` can be provided to show an
-emblem on the card; place its asset in `public/` and use its root-relative path.
+Add an entry to the `products` array in `src/app/home.ts`, including its name,
+category, description, technologies, public URL, and call to action. Products
+can be independent static sites or applications hosted on any origin; the
+homepage links to them rather than deploying or embedding them. An optional
+`image` can be provided to show an emblem on the card; place its asset in
+`public/` and use its root-relative path.
 
 ## Deploy to Azure Static Web Apps
 

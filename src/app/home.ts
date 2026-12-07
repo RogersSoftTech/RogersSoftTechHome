@@ -2,12 +2,13 @@ import { Component } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 
-interface Project {
+interface Product {
   name: string;
+  category: string;
   description: string;
-  languages: string;
+  technologies: string;
   url: string;
-  label: string;
+  callToAction: string;
   image?: {
     src: string;
     alt: string;
@@ -21,27 +22,31 @@ interface Project {
   styleUrl: './home.css',
 })
 export class Home {
-  protected readonly projects: readonly Project[] = [
-    {
-      name: 'Mass Lottery',
-      description: 'A Massachusetts Lottery Random Number Generator',
-      languages: 'Built with Python and Flask',
-      url: 'https://mass-lottery.rogers-soft-tech.com/',
-      label: 'mass-lottery.rogers-soft-tech.com',
-      image: {
-        src: '/mass-lottery-emblem.png',
-        alt: 'Mass Lottery logo with lottery balls',
-      },
-    },
+  protected readonly products: readonly Product[] = [
     {
       name: 'Engineering Atlas',
-      description: 'A Learning Hub for Advanced Software Engineering Skills',
-      languages: 'Built with TypeScript and C#',
+      category: 'Engineering Education',
+      description:
+        'Practical software engineering education, technical assignments, system design, interview preparation, and professional development.',
+      technologies: 'TypeScript and C#',
       url: 'https://engineering-atlas.rogers-soft-tech.com/',
-      label: 'engineering-atlas.rogers-soft-tech.com',
+      callToAction: 'Explore Engineering Atlas',
       image: {
         src: '/engineering-atlas-emblem.png',
         alt: 'Engineering Atlas education badge',
+      },
+    },
+    {
+      name: 'MassLottery',
+      category: 'Software Application',
+      description:
+        'An independent Massachusetts Lottery application for random number generation.',
+      technologies: 'Python and Flask',
+      url: 'https://mass-lottery.rogers-soft-tech.com/',
+      callToAction: 'Explore MassLottery',
+      image: {
+        src: '/mass-lottery-emblem.png',
+        alt: 'Mass Lottery logo with lottery balls',
       },
     },
   ];
