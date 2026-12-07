@@ -28,8 +28,10 @@ in the browser bundle and is therefore visible to site visitors.
 
 ## Add a product
 
-Add an entry to the `products` array in `src/app/home.ts`, including its name,
-category, description, technologies, public URL, and call to action. Products
+Add an entry to the appropriate section's `products` array in `productSections`
+in `src/app/home.ts`, including its name, category, description, technologies,
+public URL, and call to action. Use Labs for experimental or recreational
+applications; entries can also include a status or disclaimer. Products
 can be independent static sites or applications hosted on any origin; the
 homepage links to them rather than deploying or embedding them. An optional
 `image` can be provided to show an emblem on the card; place its asset in

@@ -12,6 +12,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   min-height: 100px;
   border-bottom: 1px solid #d5e3f0;
 }
@@ -29,6 +31,11 @@
 .brand-mark {
   display: block;
   border-radius: 50%;
+}
+
+.header-nav {
+  display: flex;
+  flex-wrap: wrap;
 }
 
 .header-link {
@@ -242,6 +249,20 @@ h3 {
   font-weight: 700;
 }
 
+.card-content .product-status {
+  margin-bottom: 8px;
+  color: #1667a3;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.product-disclaimer {
+  margin: 0 0 20px;
+  color: #526f89;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
 .card-content .product-technologies {
   margin: 8px 0 0;
   color: #526f89;
@@ -277,6 +298,7 @@ footer {
 @media (max-width: 700px) {
   .site-header {
     min-height: 80px;
+    padding: 12px 0;
   }
 
   .hero {

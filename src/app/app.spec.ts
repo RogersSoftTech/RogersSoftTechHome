@@ -15,7 +15,7 @@ describe('home page', () => {
     const links = Array.from(harness.routeNativeElement!.querySelectorAll<HTMLAnchorElement>('.product-card'));
 
     expect(links.map((link) => [link.querySelector('h3')?.textContent, link.href])).toEqual([
-      ['Engineering Atlas', 'https://engineering-atlas.rogers-soft-tech.com/'],
+      ['Engineering Atlas 2.0', 'https://engineering-atlas.rogers-soft-tech.com/'],
       ['MassLottery', 'https://mass-lottery.rogers-soft-tech.com/'],
     ]);
   });
@@ -27,24 +27,46 @@ describe('home page', () => {
 
     expect(cards.map((card) => ({
       category: card.querySelector('.product-category')?.textContent?.trim(),
-      description: card.querySelector('.card-content p:not(.product-category)')?.textContent?.trim(),
+      description: card.querySelector('.product-description')?.textContent?.trim(),
       technologies: card.querySelector('h3.product-technologies')?.textContent?.trim(),
       callToAction: card.querySelector('.product-cta')?.textContent?.trim(),
     }))).toEqual([
       {
         category: 'Engineering Education',
         description:
-          'Practical software engineering education, technical assignments, system design, interview preparation, and professional development.',
+          'Practical software engineering education, hands-on assignments, system design, and professional development.',
         technologies: 'TypeScript and C#',
         callToAction: 'Explore Engineering Atlas →',
       },
       {
-        category: 'Software Application',
-        description: 'An independent Massachusetts Lottery application for random number generation.',
+        category: 'Recreational Application',
+        description: 'An independent recreational application for Massachusetts Lottery random number generation.',
         technologies: 'Python and Flask',
         callToAction: 'Explore MassLottery →',
       },
     ]);
+  });
+
+  it('separates the primary product from Labs and displays the status and disclaimer', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/', Home);
+    const page = harness.routeNativeElement!;
+    const products = page.querySelector<HTMLElement>('#products-applications')!;
+    const labs = page.querySelector<HTMLElement>('#labs')!;
+
+    expect(products.querySelectorAll('.product-card').length).toBe(1);
+    expect(products.querySelector('h3')?.textContent?.trim()).toBe('Engineering Atlas 2.0');
+    expect(products.querySelector('.product-status')?.textContent?.trim()).toBe('Coming Soon');
+    expect(products.querySelector('.product-disclaimer')).toBeNull();
+    expect(labs.querySelector('h2')?.textContent?.trim()).toBe('Rogers Soft Tech Labs');
+    expect(labs.querySelector('.section-heading > p')?.textContent?.trim()).toBe(
+      'A space for experimentation, creative engineering, and recreational software projects.',
+    );
+    expect(labs.querySelectorAll('.product-card').length).toBe(1);
+    expect(labs.querySelector('h3')?.textContent?.trim()).toBe('MassLottery');
+    expect(labs.querySelector('.product-disclaimer')?.textContent?.trim()).toBe(
+      'For entertainment purposes only. This application is not affiliated with the Massachusetts State Lottery and does not improve the odds of winning.',
+    );
   });
 
   it('shows each product emblem on its matching product card', async () => {
@@ -77,6 +99,7 @@ describe('home page', () => {
     expect(page.querySelector('.secondary-link')?.getAttribute('href')).toBe('/#products-applications');
     expect(page.querySelector('.products')?.id).toBe('products-applications');
     expect(page.querySelector('.header-link')?.getAttribute('href')).toBe('/#products-applications');
+    expect(page.querySelector('.header-nav a[href="/#labs"]')?.textContent).toContain('Labs');
   });
 
   it('redirects /home to the root URL', async () => {

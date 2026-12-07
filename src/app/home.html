@@ -4,7 +4,10 @@
       <img class="brand-mark" src="/rogers-soft-tech-logo.png" alt="" width="48" height="48">
       <span>Rogers <strong>Soft Tech</strong></span>
     </a>
-    <a pButton [text]="true" class="header-link" href="/#products-applications">Products &amp; Applications <span aria-hidden="true">&darr;</span></a>
+    <nav class="header-nav" aria-label="Main navigation">
+      <a pButton [text]="true" class="header-link" href="/#products-applications">Products &amp; Applications <span aria-hidden="true">&darr;</span></a>
+      <a pButton [text]="true" class="header-link" href="/#labs">Labs <span aria-hidden="true">&darr;</span></a>
+    </nav>
   </header>
 
   <main>
@@ -22,41 +25,51 @@
       <img class="hero-art" src="/rogers-soft-tech-favicon.png" alt="Rogers SoftTech circular logo" width="360" height="360">
     </section>
 
-    <section class="products" id="products-applications" aria-labelledby="products-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow"><span aria-hidden="true"></span> Our products</p>
-          <h2 id="products-title">Products &amp; Applications</h2>
-        </div>
-        <p>Engineering education and software applications.</p>
-      </div>
-      <div class="product-grid">
-        @for (product of products; track product.url; let i = $index) {
-          <a class="product-card" [href]="product.url">
-            <p-card>
-              <div class="card-inner">
-                <div class="card-top">
-                  <span class="product-number">0{{ i + 1 }} / PRODUCT</span>
-                  <span class="arrow" aria-hidden="true">&nearr;</span>
-                </div>
-                <div class="card-main">
-                  <div class="card-content">
-                    <h3>{{ product.name }}</h3>
-                    <p class="product-category">{{ product.category }}</p>
-                    <p>{{ product.description }}</p>
-                    <h3 class="product-technologies">{{ product.technologies }}</h3>
+    @for (section of productSections; track section.id) {
+      @if (section.products.length) {
+        <section class="products" [id]="section.id" [attr.aria-labelledby]="section.id + '-title'">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow"><span aria-hidden="true"></span> {{ section.eyebrow }}</p>
+              <h2 [id]="section.id + '-title'">{{ section.title }}</h2>
+            </div>
+            <p>{{ section.description }}</p>
+          </div>
+          <div class="product-grid">
+            @for (product of section.products; track product.url; let i = $index) {
+              <a class="product-card" [href]="product.url">
+                <p-card>
+                  <div class="card-inner">
+                    <div class="card-top">
+                      <span class="product-number">0{{ i + 1 }} / {{ section.cardLabel }}</span>
+                      <span class="arrow" aria-hidden="true">&nearr;</span>
+                    </div>
+                    <div class="card-main">
+                      <div class="card-content">
+                        <h3>{{ product.name }}</h3>
+                        <p class="product-category">{{ product.category }}</p>
+                        @if (product.status; as status) {
+                          <p class="product-status">{{ status }}</p>
+                        }
+                        <p class="product-description">{{ product.description }}</p>
+                        <h3 class="product-technologies">{{ product.technologies }}</h3>
+                      </div>
+                      @if (product.image; as image) {
+                        <img class="product-image" [src]="image.src" [alt]="image.alt" width="112" height="112">
+                      }
+                    </div>
+                    @if (product.disclaimer; as disclaimer) {
+                      <p class="product-disclaimer">{{ disclaimer }}</p>
+                    }
+                    <span class="product-cta">{{ product.callToAction }} <span aria-hidden="true">&rarr;</span></span>
                   </div>
-                  @if (product.image; as image) {
-                    <img class="product-image" [src]="image.src" [alt]="image.alt" width="112" height="112">
-                  }
-                </div>
-                <span class="product-cta">{{ product.callToAction }} <span aria-hidden="true">&rarr;</span></span>
-              </div>
-            </p-card>
-          </a>
-        }
-      </div>
-    </section>
+                </p-card>
+              </a>
+            }
+          </div>
+        </section>
+      }
+    }
   </main>
 
   <footer>
