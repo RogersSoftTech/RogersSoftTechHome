@@ -41,7 +41,7 @@ export class Home {
       label: 'engineering-atlas.rogers-soft-tech.com',
       image: {
         src: '/engineering-atlas-emblem.png',
-        alt: 'Engineering Atlas technology emblem',
+        alt: 'Engineering Atlas education badge',
       },
     },
   ];

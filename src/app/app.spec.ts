@@ -44,7 +44,7 @@ describe('home page', () => {
       return [image?.getAttribute('src'), image?.alt];
     })).toEqual([
       ['/mass-lottery-emblem.png', 'Mass Lottery logo with lottery balls'],
-      ['/engineering-atlas-emblem.png', 'Engineering Atlas technology emblem'],
+      ['/engineering-atlas-emblem.png', 'Engineering Atlas education badge'],
     ]);
   });
 
@@ -55,12 +55,12 @@ describe('home page', () => {
     expect(TestBed.inject(Router).url).toBe('/');
   });
 
-  it('displays the supplied logo', async () => {
+  it('displays the education badge', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/', Home);
-    const logo = harness.routeNativeElement!.querySelector<HTMLImageElement>('.hero-art');
+    const badge = harness.routeNativeElement!.querySelector<HTMLImageElement>('.hero-art');
 
-    expect(logo?.getAttribute('src')).toBe('/rogers-soft-tech-logo.png');
-    expect(logo?.alt).toBe('Rogers Soft Tech logo');
+    expect(badge?.getAttribute('src')).toBe('/rogers-soft-tech-favicon.png');
+    expect(badge?.alt).toBe('Rogers SoftTech education badge');
   });
 });
