@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 
@@ -17,6 +17,9 @@ interface Product {
   };
 }
 
+type ThemePreference = 'system' | 'light' | 'dark';
+const themeStorageKey = 'theme-preference';
+
 @Component({
   selector: 'app-home',
   imports: [ButtonModule, CardModule],
@@ -24,6 +27,53 @@ interface Product {
   styleUrl: './home.css',
 })
 export class Home {
+  private readonly darkMode = window.matchMedia?.('(prefers-color-scheme: dark)');
+  protected readonly themePreference = signal<ThemePreference>(this.readThemePreference());
+
+  constructor() {
+    const updateSystemTheme = () => this.applyTheme();
+    this.darkMode?.addEventListener('change', updateSystemTheme);
+    inject(DestroyRef).onDestroy(() => this.darkMode?.removeEventListener('change', updateSystemTheme));
+    this.applyTheme();
+  }
+
+  protected changeTheme(event: Event): void {
+    const value = (event.target as HTMLSelectElement).value;
+    if (value !== 'system' && value !== 'light' && value !== 'dark') {
+      return;
+    }
+
+    this.themePreference.set(value);
+    this.applyTheme();
+    try {
+      if (value === 'system') {
+        localStorage.removeItem(themeStorageKey);
+      } else {
+        localStorage.setItem(themeStorageKey, value);
+      }
+    } catch (error) {
+      console.warn('Unable to save the theme preference.', error);
+    }
+  }
+
+  private readThemePreference(): ThemePreference {
+    try {
+      const saved = localStorage.getItem(themeStorageKey);
+      return saved === 'light' || saved === 'dark' ? saved : 'system';
+    } catch (error) {
+      console.warn('Unable to read the theme preference.', error);
+      return 'system';
+    }
+  }
+
+  private applyTheme(): void {
+    const preference = this.themePreference();
+    document.documentElement.classList.toggle(
+      'app-dark',
+      preference === 'dark' || (preference === 'system' && !!this.darkMode?.matches),
+    );
+  }
+
   protected readonly productSections: readonly {
     id: string;
     title: string;

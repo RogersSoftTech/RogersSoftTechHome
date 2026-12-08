@@ -1,3 +1,39 @@
+:root {
+  color-scheme: light;
+  --page-background: #f6faff;
+  --heading-color: #0b3158;
+  --brand-color: #0c2d50;
+  --body-text: #123b60;
+  --muted-text: #526f89;
+  --intro-text: #486881;
+  --eyebrow-text: #38678e;
+  --number-text: #527795;
+  --accent-text: #2879b8;
+  --action-text: #1667a3;
+  --arrow-color: #217db6;
+  --divider-color: #d5e3f0;
+  --control-background: #fff;
+  --focus-color: #147cc1;
+}
+
+:root.app-dark {
+  color-scheme: dark;
+  --page-background: #101b2a;
+  --heading-color: #edf6ff;
+  --brand-color: #edf6ff;
+  --body-text: #e1effc;
+  --muted-text: #b7cde0;
+  --intro-text: #c1d5e7;
+  --eyebrow-text: #a7cbe8;
+  --number-text: #a9c5dc;
+  --accent-text: #8bcaff;
+  --action-text: #91d0ff;
+  --arrow-color: #91d0ff;
+  --divider-color: #344a5f;
+  --control-background: #233449;
+  --focus-color: #91d0ff;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -8,14 +44,32 @@ html {
 
 body {
   margin: 0;
-  background: #f6faff;
-  color: #0b3158;
+  background: var(--page-background);
+  color: var(--heading-color);
   font-family: Arial, Helvetica, sans-serif;
 }
 
 :focus-visible {
-  outline: 3px solid #147cc1;
+  outline: 3px solid var(--focus-color);
   outline-offset: 4px;
+}
+
+.theme-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  color: var(--body-text);
+  font-size: 14px;
+}
+
+.theme-control select {
+  padding: 7px 8px;
+  border: 1px solid var(--divider-color);
+  border-radius: 6px;
+  background: var(--control-background);
+  color: var(--body-text);
+  font: inherit;
 }
 
 @media (prefers-reduced-motion: reduce) {

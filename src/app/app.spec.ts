@@ -9,6 +9,65 @@ describe('home page', () => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
   });
 
+  describe('theme selection', () => {
+    let media: EventTarget & { matches: boolean };
+
+    beforeEach(() => {
+      localStorage.removeItem('theme-preference');
+      media = Object.assign(new EventTarget(), { matches: true });
+      vi.stubGlobal('matchMedia', vi.fn(() => media));
+    });
+
+    afterEach(() => {
+      localStorage.removeItem('theme-preference');
+      document.documentElement.classList.remove('app-dark');
+      vi.unstubAllGlobals();
+    });
+
+    it('follows changes to the system preference by default', () => {
+      const fixture = TestBed.createComponent(Home);
+      fixture.detectChanges();
+      const select = fixture.nativeElement.querySelector('select') as HTMLSelectElement;
+
+      expect(select.value).toBe('system');
+      expect(document.documentElement.classList.contains('app-dark')).toBe(true);
+
+      media.matches = false;
+      media.dispatchEvent(new Event('change'));
+      expect(document.documentElement.classList.contains('app-dark')).toBe(false);
+    });
+
+    it('persists an override and returns to following the system', () => {
+      const fixture = TestBed.createComponent(Home);
+      fixture.detectChanges();
+      let select = fixture.nativeElement.querySelector('select') as HTMLSelectElement;
+      select.value = 'light';
+      select.dispatchEvent(new Event('change'));
+
+      expect(localStorage.getItem('theme-preference')).toBe('light');
+      expect(document.documentElement.classList.contains('app-dark')).toBe(false);
+      media.dispatchEvent(new Event('change'));
+      expect(document.documentElement.classList.contains('app-dark')).toBe(false);
+
+      fixture.destroy();
+      const reloaded = TestBed.createComponent(Home);
+      reloaded.detectChanges();
+      select = reloaded.nativeElement.querySelector('select') as HTMLSelectElement;
+      expect(select.value).toBe('light');
+      select.value = 'dark';
+      select.dispatchEvent(new Event('change'));
+      expect(localStorage.getItem('theme-preference')).toBe('dark');
+      expect(document.documentElement.classList.contains('app-dark')).toBe(true);
+
+      select.value = 'system';
+      select.dispatchEvent(new Event('change'));
+      expect(localStorage.getItem('theme-preference')).toBeNull();
+      media.matches = false;
+      media.dispatchEvent(new Event('change'));
+      expect(document.documentElement.classList.contains('app-dark')).toBe(false);
+    });
+  });
+
   it('renders the product links in the requested order at the root URL', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/', Home);

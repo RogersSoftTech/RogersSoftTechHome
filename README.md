@@ -17,6 +17,10 @@ npm start
 Open `http://localhost:4200/home`. Run `npm test` for unit tests and `npm run
 build` for a production build.
 
+The Theme selector follows the device's light or dark setting by default.
+Choose Light or Dark to save an override in the browser, or select System to
+follow the device again.
+
 ## PrimeNG license and theme
 
 The site uses PrimeNG's Aura theme with a blue primary palette. PrimeNG requires

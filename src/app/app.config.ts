@@ -31,7 +31,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     providePrimeNG({
       license: __PRIMENG_LICENSE__,
-      theme: { preset: BlueTheme, options: { darkModeSelector: false } },
+      theme: { preset: BlueTheme, options: { darkModeSelector: '.app-dark' } },
     }),
   ],
 };
