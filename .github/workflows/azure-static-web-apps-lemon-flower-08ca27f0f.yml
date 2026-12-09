@@ -15,6 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Otherwise checkout leaves a GITHUB_TOKEN auth header for all of github.com,
+          # which overrides DESIGN_REPO_TOKEN below and cannot read rogers-soft-tech-design.
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
@@ -33,6 +37,7 @@ jobs:
           fi
           git config --global url."https://x-access-token:${DESIGN_REPO_TOKEN}@github.com/RogersSoftTech/rogers-soft-tech-design".insteadOf "ssh://git@github.com/RogersSoftTech/rogers-soft-tech-design"
           git config --global --add url."https://x-access-token:${DESIGN_REPO_TOKEN}@github.com/RogersSoftTech/rogers-soft-tech-design".insteadOf "https://github.com/RogersSoftTech/rogers-soft-tech-design"
+          git config --global --add url."https://x-access-token:${DESIGN_REPO_TOKEN}@github.com/RogersSoftTech/rogers-soft-tech-design".insteadOf "git@github.com:RogersSoftTech/rogers-soft-tech-design"
 
       - run: npm ci
 
