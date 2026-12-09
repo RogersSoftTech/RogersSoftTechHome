@@ -20,6 +20,7 @@
     "@angular/router": "^22.2.0",
     "@primeuix/themes": "^3.1.1",
     "primeng": "^22.1.5",
+    "rogers-soft-tech-design": "github:RogersSoftTech/rogers-soft-tech-design#v1.0.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

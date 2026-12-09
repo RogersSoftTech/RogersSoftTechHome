@@ -21,6 +21,19 @@ jobs:
           node-version: 22
           cache: npm
 
+      # rogers-soft-tech-design is a private repo (ADR-0007). GITHUB_TOKEN cannot read other
+      # private repos, so a read-only token for it is stored as DESIGN_REPO_TOKEN.
+      - name: Allow npm to fetch rogers-soft-tech-design
+        env:
+          DESIGN_REPO_TOKEN: ${{ secrets.DESIGN_REPO_TOKEN }}
+        run: |
+          if [ -z "$DESIGN_REPO_TOKEN" ]; then
+            echo "::error::The DESIGN_REPO_TOKEN secret is not available to this repository."
+            exit 1
+          fi
+          git config --global url."https://x-access-token:${DESIGN_REPO_TOKEN}@github.com/RogersSoftTech/rogers-soft-tech-design".insteadOf "ssh://git@github.com/RogersSoftTech/rogers-soft-tech-design"
+          git config --global --add url."https://x-access-token:${DESIGN_REPO_TOKEN}@github.com/RogersSoftTech/rogers-soft-tech-design".insteadOf "https://github.com/RogersSoftTech/rogers-soft-tech-design"
+
       - run: npm ci
 
       - name: Verify PrimeNG license secret

@@ -137,7 +137,7 @@ describe('home page', () => {
       const image = card.querySelector<HTMLImageElement>('.product-image');
       return [image?.getAttribute('src'), image?.alt];
     })).toEqual([
-      ['/engineering-atlas-emblem.png', 'Engineering Atlas education badge'],
+      ['/engineering-atlas-logo.png', 'Engineering Atlas education badge'],
       ['/mass-lottery-emblem.png', 'Mass Lottery logo with lottery balls'],
     ]);
   });
@@ -173,7 +173,7 @@ describe('home page', () => {
     await harness.navigateByUrl('/', Home);
     const badge = harness.routeNativeElement!.querySelector<HTMLImageElement>('.hero-art');
 
-    expect(badge?.getAttribute('src')).toBe('/rogers-soft-tech-favicon.png');
+    expect(badge?.getAttribute('src')).toBe('/rogers-soft-tech-logo.png');
     expect(badge?.alt).toBe('Rogers SoftTech circular logo');
   });
 });
