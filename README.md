@@ -14,6 +14,13 @@ npm ci
 npm start
 ```
 
+`npm ci` fetches the private `RogersSoftTech/rogers-soft-tech-design` package
+(shared colours, theme selector logic, PrimeNG preset and logos; ADR-0007 in
+engineering-atlas), so the machine needs Git access to RogersSoftTech. The
+deployment workflow reads it with the `DESIGN_REPO_TOKEN` Actions secret: a
+fine-grained personal access token with read-only Contents access to that one
+repository.
+
 Open `http://localhost:4200/home`. Run `npm test` for unit tests and `npm run
 build` for a production build.
 

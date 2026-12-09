@@ -1,37 +1,22 @@
-:root {
-  color-scheme: light;
-  --page-background: #f6faff;
-  --heading-color: #0b3158;
-  --brand-color: #0c2d50;
-  --body-text: #123b60;
-  --muted-text: #526f89;
-  --intro-text: #486881;
-  --eyebrow-text: #38678e;
-  --number-text: #527795;
-  --accent-text: #2879b8;
-  --action-text: #1667a3;
-  --arrow-color: #217db6;
-  --divider-color: #d5e3f0;
-  --control-background: #fff;
-  --focus-color: #147cc1;
-}
+/* Shared Rogers Soft Tech tokens: light on :root, dark on :root.app-dark (ADR-0007). */
+@import 'rogers-soft-tech-design/tokens.css';
 
-:root.app-dark {
-  color-scheme: dark;
-  --page-background: #101b2a;
-  --heading-color: #edf6ff;
-  --brand-color: #edf6ff;
-  --body-text: #e1effc;
-  --muted-text: #b7cde0;
-  --intro-text: #c1d5e7;
-  --eyebrow-text: #a7cbe8;
-  --number-text: #a9c5dc;
-  --accent-text: #8bcaff;
-  --action-text: #91d0ff;
-  --arrow-color: #91d0ff;
-  --divider-color: #344a5f;
-  --control-background: #233449;
-  --focus-color: #91d0ff;
+/* Local names alias the shared tokens; new CSS can use var(--rst-*) directly. */
+:root {
+  --page-background: var(--rst-paper);
+  --heading-color: var(--rst-ink);
+  --brand-color: var(--rst-ink);
+  --body-text: var(--rst-ink);
+  --muted-text: var(--rst-muted);
+  --intro-text: var(--rst-muted);
+  --eyebrow-text: var(--rst-accent);
+  --number-text: var(--rst-muted);
+  --accent-text: var(--rst-accent);
+  --action-text: var(--rst-accent);
+  --arrow-color: var(--rst-accent);
+  --divider-color: var(--rst-line);
+  --control-background: var(--rst-surface);
+  --focus-color: var(--rst-focus);
 }
 
 * {
@@ -46,7 +31,7 @@ body {
   margin: 0;
   background: var(--page-background);
   color: var(--heading-color);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--rst-font-body);
 }
 
 :focus-visible {
@@ -76,4 +61,16 @@ body {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Product cards: brand surfaces with the logos' silver edge. */
+.product-card .p-card {
+  border: 1px solid var(--rst-silver-edge);
+  background: var(--rst-surface);
+  color: var(--rst-ink);
+  transition: border-color 150ms ease;
+}
+
+.product-card:hover .p-card {
+  border-color: var(--rst-card-hover-border);
 }
