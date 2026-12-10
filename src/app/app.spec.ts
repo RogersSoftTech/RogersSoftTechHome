@@ -74,7 +74,7 @@ describe('home page', () => {
     const links = Array.from(harness.routeNativeElement!.querySelectorAll<HTMLAnchorElement>('.product-card'));
 
     expect(links.map((link) => [link.querySelector('h3')?.textContent, link.href])).toEqual([
-      ['Engineering Atlas 2.0', 'https://engineering-atlas.rogers-soft-tech.com/'],
+      ['Engineering Atlas 2.0', 'https://ca-engineering-atlas.orangebeach-10824847.eastus2.azurecontainerapps.io/coming-soon'],
       ['MassLottery', 'https://mass-lottery.rogers-soft-tech.com/'],
     ]);
   });
@@ -153,7 +153,7 @@ describe('home page', () => {
       'Advance your engineering skills through practical education, reusable software solutions, and innovative applications built for real-world challenges.',
     );
     expect(page.querySelector('.hero-actions a')?.getAttribute('href')).toBe(
-      'https://engineering-atlas.rogers-soft-tech.com/',
+      'https://ca-engineering-atlas.orangebeach-10824847.eastus2.azurecontainerapps.io/coming-soon',
     );
     expect(page.querySelector('.secondary-link')?.getAttribute('href')).toBe('/#products-applications');
     expect(page.querySelector('.products')?.id).toBe('products-applications');
