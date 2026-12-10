@@ -1,0 +1,6 @@
+# Normalize text files and enforce LF line endings (matches engineering-atlas).
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.ico binary
