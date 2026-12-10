@@ -75,7 +75,7 @@ export class Home {
           description:
             'Practical software engineering education, hands-on assignments, system design, and professional development.',
           technologies: 'TypeScript and C#',
-          url: 'https://ca-engineering-atlas.orangebeach-10824847.eastus2.azurecontainerapps.io/coming-soon',
+          url: 'https://engineering-atlas.rogers-soft-tech.com/coming-soon',
           callToAction: 'Explore Engineering Atlas',
           image: {
             src: '/engineering-atlas-logo.png',
